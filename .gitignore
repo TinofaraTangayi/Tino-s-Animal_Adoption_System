@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+pawcare.db
+.venv/
+venv/
+.env
+.DS_Store
+assets/animals/*
+!assets/animals/.gitkeep
+# Ignore all database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment settings
+.env.*
+!.env.example
+
+#python virtual environments
+venv/
+.venv/

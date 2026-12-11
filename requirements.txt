@@ -1,0 +1,3 @@
+# The core PawCare desktop application uses only Python's standard library.
+# Optional: install Pillow if you later want richer image previews in Tkinter.
+Pillow>=10.0.0
