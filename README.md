@@ -1,154 +1,121 @@
-# PawCare Backend
+🐾 PawCare – Animal Adoption Management System
 
-A modular Python + SQLite backend for a desktop animal adoption management system.
+Project Overview
 
-## Requirements
+PawCare is a desktop-based Animal Adoption Management System developed to simplify and improve the management of animal adoption activities. The system provides an organised platform for administrators to manage animal records, maintain medical information, and handle adoption-related information.
 
-- Python 3.10 or newer
-- No third-party packages are required for the backend.
+The project aims to promote efficient record management, improve accessibility of animal information, and support a more structured adoption process.
 
-## Project setup
+KEY FEATURES 
 
-1. Extract the ZIP file.
-2. Open the extracted `PawCare` folder in VS Code.
-3. Open a terminal in that folder.
-4. Run:
+1.Administrator Management
 
-```bash
-python -c "from pawcare_backend import initialize_database; initialize_database()"
-```
+Secure administrator login.
 
-This creates `pawcare.db` in the project folder.
+Manage animal records.
 
-## Create the first administrator
+Add, update and delete animal information.
 
-Run:
+Upload and manage animal photographs.
 
-```bash
-python create_admin.py
-```
+2.Animal Management
 
-Enter an administrator username and a password of at least 8 characters.
-There is no hard-coded default administrator password.
+Store animal details.
 
-## Quick example
+Maintain animal information and availability.
 
-```python
-from pawcare_backend import (
-    initialize_database, AuthService, AnimalService,
-    AdoptionService, ReportService
-)
+Display animal records for easier management.
 
-initialize_database()
+Applicant and Adoption Management
 
-auth = AuthService()
-admin = auth.login("your_admin_username", "your_password")
+Support for applicant registration and management.
 
-animals = AnimalService()
-animal_id = animals.add_animal(
-    admin,
-    name="Buddy",
-    species="Dog",
-    breed="Mixed breed",
-    age_years=2,
-    gender="Male",
-    description="Friendly and energetic."
-)
+Organise adoption application information.
 
-# Register an applicant account.
-applicant_id = auth.register_applicant(
-    username="jane",
-    password="JanePassword123",
-    full_name="Jane Doe",
-    phone="+263 771 000 000",
-    email="jane@example.com",
-    address="Harare"
-)
+Support the management of adoption records.
 
-applicant = auth.login("jane", "JanePassword123")
+Medical Records
 
-adoptions = AdoptionService()
-application_id = adoptions.submit_application(
-    applicant,
-    animal_id,
-    "I have experience caring for dogs."
-)
+Maintain animal medical information.
 
-# Staff/admin review:
-adoptions.review_application(
-    admin,
-    application_id,
-    "Approved",
-    "Application reviewed and approved."
-)
+Store relevant health records.
 
-# Dashboard statistics:
-reports = ReportService()
-print(reports.dashboard_summary(admin))
-```
+Technologies Used and Purpose
 
-## Backend modules
+Python - Main programming language
 
-- `database.py`: SQLite connection and database schema.
-- `auth_service.py`: applicant registration, staff accounts, login, password changes and account activation.
-- `animal_service.py`: animal CRUD, search, filtering and image paths.
-- `applicant_service.py`: applicant profile management.
-- `adoption_service.py`: applications, reviews, withdrawals and adoption records.
-- `medical_service.py`: animal medical and vaccination records.
-- `report_service.py`: dashboard and monthly adoption statistics.
-- `image_service.py`: safe copying of animal photographs into `assets/animals/`.
+Tkinter - Desktop graphical user interface
 
-## Image upload
+SQLite - Database management
 
-The backend accepts an image file path. The Tkinter interface can select the file with:
+Git - Version control
 
-```python
-from tkinter import filedialog
+GitHub - Source code hosting
 
-image_path = filedialog.askopenfilename(
-    filetypes=[
-        ("Image files", "*.jpg *.jpeg *.png *.gif *.webp")
-    ]
-)
-```
+Project Structure
 
-Pass the selected path as `image_source` to `AnimalService.add_animal()` or
-`AnimalService.update_animal()`.
-
-## Important design notes
-
-- Passwords are stored as PBKDF2-HMAC-SHA256 hashes with unique random salts.
-- SQL statements use parameterized queries.
-- Foreign key enforcement is enabled.
-- Applicants can only view and withdraw their own applications.
-- Only administrators and staff can review applications.
-- Only administrators can create staff accounts, deactivate users or delete animal records.
-- Approving an application creates an adoption record and marks the animal as adopted in one database transaction.
-- Other pending applications for the same animal are automatically rejected after approval.
-- Animals with application history should be marked unavailable instead of deleted.
-
-## Current scope
-
-This is the application backend. It does not yet include the Tkinter screens, email/SMS notifications,
-automated backups, or a multi-computer network deployment. Those can be added in later development stages.
+The application is supposed to be organised into separate components to improve code readability, maintainability, and organisation.
+This application is still a work in progress and is continuously being updated branch by branch 
 
 
-## Launch the desktop application
+Installation and Setup
 
-After creating the first administrator account, run:
+Clone the repository:
 
-```bash
-python create_admin.py
-python main.py
-```
+git clone YOUR_GITHUB_REPOSITORY_URL
 
-The Tkinter desktop application includes login, applicant registration, dashboard,
-animal management, applicants, adoption applications, adoption records, medical
-records, user accounts and reports.
+Navigate into the project directory:
 
-The SQLite database (`pawcare.db`) is created automatically in the project folder.
-Keep this file backed up because it contains your system records.
+cd PawCare_Complete_Desktop_System_Fixed
 
-### Animal form layout fix
-The add/edit animal window uses a scrollable form area and a fixed bottom action bar, so the **Save animal** and **Cancel** buttons remain visible even when the form content is taller than the window. Photograph selection is retained.
+Install the required dependencies, if applicable:
 
+pip install -r requirements.txt
+
+Run the application's main Python file.
+
+Note: Replace the repository URL with your actual GitHub repository URL and ensure the startup filename matches your project.
+
+Project Status
+
+Status: Under Development
+
+The administrator functionality has been developed. Further development focuses on applicant functionality and improving the overall adoption management process.
+
+Future Improvements
+
+Complete applicant registration and login.
+
+Implement adoption application submission.
+
+Improve adoption application tracking.
+
+Enhance reporting functionality.
+
+Improve the overall user interface and user experience.
+
+Learning Outcomes
+
+This project provides practical experience in:
+
+Object-Oriented Programming (OOP).
+
+Desktop application development.
+
+Database integration using SQLite.
+
+GUI development with Tkinter.
+
+Software project organisation.
+
+Version control using Git and GitHub.
+
+Author
+
+Tinofara Tangayi☺️
+
+Software Engineering Student
+
+GitHub: https://github.com/TinofaraTangayi
+
+PawCare – Making animal adoption management easier, more organised, and more accessible. 🐾
