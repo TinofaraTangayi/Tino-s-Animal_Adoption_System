@@ -1,21 +1,37 @@
+#python cache files
 __pycache__/
-*.py[cod]
-pawcare.db
-.venv/
+*.py[codz]
+*$py.class
+
+# Virtual evironments
 venv/
+.venv/
+env/
+
+# Environment variables and secrets
 .env
-.DS_Store
-assets/animals/*
-!assets/animals/.gitkeep
-# Ignore all database files
+.env.*
+!.env.example
+
+# Database files
 *.db
 *.sqlite
 *.sqlite3
 
-# Environment settings
-.env.*
-!.env.example
+# IDE files
+.vscode/
+.idea/
 
-#python virtual environments
-venv/
-.venv/
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Build files
+build/
+dist/
+*.egg-info/
+
+# Test files
+.pytest_cache/
+.coverage
+htmlcov/
